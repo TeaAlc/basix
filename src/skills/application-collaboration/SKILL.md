@@ -15,6 +15,8 @@ Use the smallest workflow that fits the request. Identify the goal, the specific
 
 ## Develop the application or workflow
 
+Place the Message Center for collaboration tickets in the upper-right corner of the application by default. If a separate button opens it, place the button in the same corner.
+
 1. Trace the journey from the user's goal to the outcome. Distinguish application defects from work performed inside the application. For a business process, identify its owner, actors, permitted state transitions, decision rules, exceptions and systems of record.
 2. Keep validation, permission checks and workflow rules with the component responsible for the action, such as a local document model or a shared application service. Reuse those operations from each supported interface. Define how callers identify records, check freshness, state the intended effect and confirm the outcome.
 3. When adding messages or feedback, capture relevant context at creation. Include stable form or screen IDs and the application revision when available and useful. For record-specific messages, include the record reference and its observed version or state. Store this context independently of attachments so a text-only message is actionable. Use [Message metadata](references/message-metadata.md) to choose fields and [Application integration](references/application-integration.md) to design access, messaging and recovery.

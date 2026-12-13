@@ -37,6 +37,7 @@ When handing off to a tracker, establish the target instance and project, and ch
 
 ## Acceptance checks
 
+- If the app has a Message Center for collaboration tickets, verify that it appears in the default upper-right location when opened and that any separate button to open it is in the same corner.
 - Read a record and create a message with an authorized role. Verify that disallowed edits, reviews or external actions are rejected through each interface.
 - Introduce a conflicting edit after preview, interrupt after a write and then resume. Verify that new work is preserved and a replay does not repeat the prior effect.
 - Request review from one of several recipients. Verify that reading or acknowledging leaves review pending. Record an authorized decision against the scope actually reviewed.
