@@ -128,7 +128,8 @@ The installed skills provide these entry points:
 | `basix-agent-memory` | Evidence-based memory curation and retention |
 | `basix-scrapling` | Tor retrieval, bounded binary acquisition, and verified offline artifact handoff |
 | `basix-source-memory` | Source discovery, independent corroboration, scoped trust, and helpful-use roles |
-| `basix-ticket-management` | Service-independent ticket processing, metadata, and bounded creation recovery |
+| `application-collaboration` | Contextual feedback, in-app work requests, shared drafts, reviews, and handoffs between people and AI |
+| `basix-ticket-management` | Tracked support cases, issues, and work items, with project metadata and bounded creation recovery |
 | `basix-subagent-efficiency` | Task-level analysis of delegation attempts, retries, and recovery |
 | `basix-personality-model` | Evidence-based personality models and agent role specifications |
 | `configure-tmux` | tmux mouse, scrollback, clipboard, and extended-key troubleshooting |

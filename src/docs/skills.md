@@ -54,9 +54,19 @@ The [`basix-adr`](../skills/basix-adr/SKILL.md) skill is mandatory before planni
 
 The [`basix-agent-memory`](../skills/basix-agent-memory/SKILL.md) skill owns evidence-based memory curation, TOML shape, retention, language, merge scoring, and final session scoring. Startup reads and autonomous ownership stay in developer instructions; Contract 2.0 proposals retain their separate 24-word limit, while persisted insights allow 32 words.
 
+The [`application-collaboration`](../skills/application-collaboration/SKILL.md)
+skill handles contextual feedback, work requests, shared drafts, approvals, and
+handoffs in applications. Load its domain references as needed for business
+workflows or game editors. The application owns the state of its work items and
+discussions. Use both skills when an application work item leads to authorized
+work in a designated tracker. The
+[handoff examples](../skills/application-collaboration/references/application-integration.md#handoff-to-a-ticket-tracker)
+show how to link records and verify each outcome.
+
 The [`basix-ticket-management`](../skills/basix-ticket-management/SKILL.md) skill
-defines service-independent ticket creation, processing, closure, reopening and
-recovery using existing authorized service tools. Load it completely at session
+defines service-independent creation, processing, closure, reopening, and
+recovery of tracked support cases, issues, and work items using existing
+authorized service tools. Load it completely at session
 start and after compaction; silently inspect existing `.basix/tickets/open/` and
 `failed/` without creating storage, and report relevant action needs. The
 coordinator alone writes project-local records, including delegated creation

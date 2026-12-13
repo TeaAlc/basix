@@ -359,7 +359,23 @@ for record in (metadata, draft):
     assert isinstance(record["hints"], list)
     assert all(isinstance(hint, str) for hint in record["hints"])
 for doc in (root.parent / "README.md", root / "docs/skills.md"):
-    assert "basix-ticket-management" in doc.read_text()
+    for skill in ("basix-ticket-management", "application-collaboration"):
+        assert skill in doc.read_text(), (doc, skill)
+
+collaboration_dir = root / "skills/application-collaboration"
+collaboration_path = collaboration_dir / "SKILL.md"
+collaboration = collaboration_path.read_text()
+assert re.search(r'^name: application-collaboration$', collaboration, re.M)
+assert "(../basix-ticket-management/SKILL.md)" in collaboration
+assert "(../application-collaboration/SKILL.md)" in ticket_skill
+for path in collaboration_dir.rglob("*.md"):
+    for link in re.findall(r"\]\(([^)\s]+\.md(?:#[a-z0-9-]+)?)\)", path.read_text()):
+        filename, _, anchor = link.partition("#")
+        target = path.parent / filename
+        assert target.is_file(), (path, link)
+        if anchor:
+            headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
+            assert anchor in {heading.lower().replace(" ", "-") for heading in headings}, (path, link)
 
 instructions = (root / "setup/developer_instruction.md").read_text()
 assert instructions.count("<!-- basix:developer-instructions:start -->") == 1

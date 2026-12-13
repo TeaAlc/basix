@@ -35,7 +35,7 @@ value = tomllib.loads(Path(sys.argv[1]).read_text())["developer_instructions"]
 assert value == Path(sys.argv[2]).read_text().strip()
 assert "## Basix conventions" not in value
 PYTEST
-for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory; do
+for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory application-collaboration; do
   check "project install preserves $skill tree" diff -r "$ROOT/skills/$skill" "$project/.agents/skills/$skill"
 done
 for agent in "$ROOT"/agents/native/*.toml; do
@@ -141,7 +141,7 @@ if grep -Fq local-change "$changed/.agents/skills/basix/SKILL.md" && [[ -f $chan
 
 clean="$case_dir/clean"; "$ROOT/setup/install_for_project.sh" "$clean" --no-local-network --no-test-socket >/dev/null; "$ROOT/setup/install_for_project.sh" "$clean" --uninstall >/dev/null
 check 'clean uninstall removes payload state' test ! -e "$clean/.basix" -a ! -e "$clean/.codex/.basix-install-state" -a ! -e "$clean/.agents/skills/basix" -a ! -e "$clean/.codex/basix"
-for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory; do
+for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory application-collaboration; do
   check "project uninstall removes managed $skill tree" test ! -e "$clean/.agents/skills/$skill"
 done
 

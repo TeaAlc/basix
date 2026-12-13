@@ -28,7 +28,7 @@ value = tomllib.loads(Path(sys.argv[1]).read_text())["developer_instructions"]
 assert value == Path(sys.argv[2]).read_text().strip()
 assert "## Basix conventions" not in value
 PYTEST
-for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory; do
+for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory application-collaboration; do
   check "global plugin install preserves $skill tree" diff -r "$ROOT/skills/$skill" "$global/basix-plugin-root/skills/$skill"
 done
 check 'plugin manifest discovers whole skill tree' python3 - "$global/basix-plugin-root" <<'PYTEST'
@@ -63,7 +63,7 @@ check 'global migration preserves sole management contract' cmp -s "$ROOT/skills
 printf 'foreign\n' >"$migration/basix-plugin-root/skills/basix-agent-memory/foreign.keep"
 CODEX_HOME="$migration" "$source_copy/setup/install_as_plugin.sh" --uninstall >/dev/null
 check 'global uninstall preserves foreign workflow content' grep -Fxq foreign "$migration/basix-plugin-root/skills/basix-agent-memory/foreign.keep"
-for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory; do
+for skill in basix-subagent-management basix-planning basix-adr basix-agent-memory basix-source-memory application-collaboration; do
   check "global uninstall removes managed $skill entry" test ! -e "$migration/basix-plugin-root/skills/$skill/SKILL.md"
 done
 

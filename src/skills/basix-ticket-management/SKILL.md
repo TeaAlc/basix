@@ -1,6 +1,6 @@
 ---
 name: basix-ticket-management
-description: "Basix-Skill: Use at session startup and after compaction, and when creating, processing, closing, reopening, or recovering tickets in any service."
+description: "Basix-Skill: Use at session startup and after compaction, and for creating, processing, closing, reopening, or recovering cases in a project's support, issue, or work-tracking system."
 ---
 
 # Basix Ticket Management
@@ -13,6 +13,17 @@ At session start and after compaction, load this skill completely and silently
 inspect project-local `.basix/tickets/open/` and `.basix/tickets/failed/` if they
 exist. Report only relevant action needs, unresolved failures, or blockers. Do
 not create storage merely to inspect it. A due retry is not permission to act.
+
+## Ticket workflow scope
+
+Apply this skill to records managed as cases in the applicable support, issue,
+or work-tracking workflow, including a tracker built into an application. Use
+[Application Collaboration](../application-collaboration/SKILL.md) for user–AI
+work requests, feedback threads, and reviews owned by the application. An app's
+use of the word “ticket” does not by itself designate a tracked case. Use both
+skills when the authorized work covers both application collaboration and the
+case workflow. Apply local ticket metadata and creation recovery only to the
+tracked case, under the ownership rules below.
 
 ## Ownership, context, and service workflow
 
