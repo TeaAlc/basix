@@ -5,8 +5,8 @@ Use only the capabilities the workflow needs. Decide per record and action which
 ## Messages, tickets and coordination
 
 - Give work items and discussions stable IDs. Support general messages and feedback anchored to records, fields or views where useful. For message creation and access, use [Message metadata](message-metadata.md). If a tracker owns the ticket, link to it and define which system owns each state.
-- Keep the message audience visible to the sender. Distinguish delivery, unread and read, requested and received acknowledgments, the current responder, and an authorized review decision. Offer close and reopen where applicable. When approval is required, record the reviewer, decision and approved version or scope before closing. Auto-close is a workflow setting.
-- Keep discussion, the state of the underlying work and the edit or audit history distinct. A handoff can be a structured entry or a thread reply. Record the work item, environment, verified version, prior action receipts, remaining work and next owner or responder. Use a thread revision guard where concurrent handoffs are possible.
+- Keep the message audience visible to the sender. Distinguish delivery, unread and read, requested and received acknowledgments, the current responder, and an authorized review decision. Request acknowledgment or review in the discussion and associate the response with the version or scope it addresses. Offer close and reopen where applicable. When approval is required, record the reviewer, decision and approved version or scope before closing. Auto-close is a workflow setting.
+- Keep discussion, the state of the underlying work and the edit or audit history distinct. A handoff can be a structured entry or a thread reply. Record the work item, environment, draft or session ID when applicable, verified version, prior action receipts, remaining work and next owner or responder. Use a thread revision guard for concurrent updates where available.
 
 ## Handoff to a ticket tracker
 
@@ -22,9 +22,9 @@ When handing off to a tracker, establish the target instance and project, and ch
 
 | Capability | Contract |
 |---|---|
-| Session briefing | Identify the current application context, work scope, unresolved questions and available feedback paths. Default to on-demand. Keep optional live updates bounded and stoppable. |
+| Session briefing | Identify the current application context, work scope, unresolved questions and available feedback paths. Use the current project guidance and, where applicable, identify the active draft, revision and save status. Offer a compact briefing and fetch further detail on demand. Keep optional live updates bounded and stoppable. |
 | Permissions | Check each action and resource where the operation is enforced, consistently across supported interfaces. Separate viewing, commenting, making changes, approval and external execution. Derive identity, delegation and scope from the trusted local or authenticated context as applicable. A denied action leaves protected state intact. |
-| Queries and sync | Offer compact lists, filters and pagination, with detail and evidence by ID. Scope cursors to their query or feed and define how clients refresh on reconnect or remove items that no longer match. |
+| Queries and sync | Offer compact lists, filters and pagination, with thread details and individual attachments by ID. Reuse a cursor only with the same query or feed. If filtered updates can omit removals or items that no longer match, refresh the filtered snapshot or consume an authorized unfiltered feed and filter locally. |
 | Preview and change | Resolve affected IDs and the current version. When supported, preview the expected changes, then apply with a revision or a selection guard. Reject conflicting edits and preserve independent ones when safe. Prefer one atomic write for a local batch when the application can guarantee it. |
 | Execution and recovery | Bind safe retries to an operation ID and payload. Return a result or receipt identifying the affected record and what the result confirms. When effects cross system boundaries, track confirmed and uncertain outcomes per step. Check authoritative status before reissuing an uncertain action. Use guarded undo for reversible local changes or a distinct authorized corrective action for effects already made outside the app. |
 | Inspection | Verify in the application, authoritative API, runtime or target system as appropriate. Return brief results by default. Fetch diagnostics or comparison evidence explicitly when needed. |

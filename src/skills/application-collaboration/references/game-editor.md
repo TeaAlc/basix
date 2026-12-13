@@ -1,6 +1,6 @@
 # Game editor collaboration
 
-Use [Application integration](application-integration.md) for shared tickets, permissions, messaging, revision guards and tool contracts. This reference adds spatial context, views and runtime verification. [Fantarium Studio](fantarium.md) is a concrete implementation.
+Use [Application integration](application-integration.md) for shared tickets, permissions, messaging, revision guards and tool contracts. This reference adds spatial context, views and runtime verification.
 
 ## Design editor feedback
 
@@ -11,7 +11,7 @@ Use [Application integration](application-integration.md) for shared tickets, pe
 
 ## Work in the editor
 
-- Identify the captured scene and current draft. Reproduce the view where supported, then confirm the current target by object ID, coordinate or hit test. Check whether the fix should affect an instance, a reusable definition or source data used to generate content. Inspect other uses before changing a shared definition.
+- Identify the captured scene and current draft. Reproduce the view where supported. When restoration is asynchronous, wait for the intended editor client to confirm the new view and bind inspection to that view using its request or view ID where available. Confirm the current target by object ID, coordinate or hit test. Check whether the fix should affect an instance, a reusable definition or source data used to generate content. Inspect other uses before changing a shared definition.
 - Preview a scoped change where possible. Apply through the editor and verify with the relevant viewport, renderer, simulation or target build. For a misplaced tile, compare the affected grid cell and visible layers. For a gameplay report, reproduce the input in the appropriate runtime and verify the outcome there. Record which view or runtime was checked.
 - Keep draft changes, saving, publishing and rollback visible in the workflow. If a change is undone, check whether the completed ticket still describes the current map.
 
